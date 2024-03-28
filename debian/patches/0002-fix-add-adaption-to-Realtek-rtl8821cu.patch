@@ -1,0 +1,42 @@
+From: LiChengGang <lichenggang@uniontech.com>
+Date: Thu, 28 Mar 2024 19:12:33 +0800
+Subject: fix: add adaption to Realtek rtl8821cu
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Added the identification features of Realtek rtl8821cu,
+and fixed the problem that Realtek rt18821 was recognized as a U disk
+
+Log: 加入了rtl8821cu网卡的识别特征，修复了rt18821网卡被识别为U盘的问题
+---
+ 40-usb_modeswitch.rules    | 3 +++
+ usb_modeswitch.d/0bda:1a2b | 8 +++-----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/40-usb_modeswitch.rules b/40-usb_modeswitch.rules
+index b91e053..780c55b 100644
+--- a/40-usb_modeswitch.rules
++++ b/40-usb_modeswitch.rules
+@@ -1259,4 +1259,7 @@ ATTR{idVendor}=="8888", ATTR{idProduct}=="6500", RUN+="usb_modeswitch '/%k'"
+ # Aiko 81D, fw with wrong vendor ID
+ ATTR{idVendor}=="ed09", ATTR{idProduct}=="1021", RUN+="usb_modeswitch '/%k'"
+ 
++# Realtek rtl8821c
++ATTR{idVendor}=="0bda", ATTR{idProduct}=="1a2b", RUN+="usb_modeswitch '/%k'"
++
+ LABEL="modeswitch_rules_end"
+diff --git a/usb_modeswitch.d/0bda:1a2b b/usb_modeswitch.d/0bda:1a2b
+index 3f82420..67b5183 100644
+--- a/usb_modeswitch.d/0bda:1a2b
++++ b/usb_modeswitch.d/0bda:1a2b
+@@ -1,6 +1,4 @@
+-# D-Link DWA-171 Wifi Dongle
+-TargetVendor=0x2001
+-TargetProduct=0x331d
++# Realtek rtl8821cu
++TargetVendor=0x0bda
++TargetProduct=0xc820
+ StandardEject=1
+-
+-
