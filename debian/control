@@ -1,27 +1,24 @@
 Source: usb-modeswitch-data
-Maintainer: Debian QA Group <packages@qa.debian.org>
+Maintainer: Thorsten Alteholz <debian@alteholz.de>
 Section: comm
-Priority: optional
 Build-Depends:
  debhelper-compat (= 13),
  tcl,
-Standards-Version: 4.6.0
+Standards-Version: 4.7.4
 Vcs-Browser: https://salsa.debian.org/debian/usb-modeswitch-data
 Vcs-Git: https://salsa.debian.org/debian/usb-modeswitch-data.git
 Homepage: https://www.draisberghof.de/usb_modeswitch/
-Rules-Requires-Root: no
 
 Package: usb-modeswitch-data
 Architecture: all
+Multi-Arch: foreign
 Depends:
  ${misc:Depends},
 Recommends:
  udev,
- usb-modeswitch (>= 2.4.0),
+ usb-modeswitch,
 Pre-Depends:
  ${misc:Pre-Depends},
-Breaks:
- usb-modeswitch (<< 2.4.0),
 Conflicts:
  usb-modeswitch-data-packed,
 Provides:
