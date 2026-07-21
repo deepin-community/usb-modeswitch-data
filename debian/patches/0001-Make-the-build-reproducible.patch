@@ -16,7 +16,7 @@ index ea25ecf..60c9289 100644
  	@# Create a compressed tar without gzip timestamp, so tar.gz
  	@# differs only if content is different
 -	cd ./usb_modeswitch.d; find * -print0 | LC_ALL=C sort -z | tar --no-recursion --null --files-from=- --mode=go=rX,u+rw,a-s -cf ../configPack.tar
-+	cd ./usb_modeswitch.d; find * -print0 | LC_ALL=C sort -z | tar --no-recursion --null --files-from=- --mode=go=rX,u+rw,a-s --owner=0 --group=0 --numeric-owner -cf ../configPack.tar
++	cd ./usb_modeswitch.d; find * -print0 | LC_ALL=C sort -z | tar --no-recursion --null --files-from=- --mode=go=rX,u+rw,a-s --owner=0 --group=0 --numeric-owner --clamp-mtime --mtime=@$(SOURCE_DATE_EPOCH) -cf ../configPack.tar
  	gzip -f9n ./configPack.tar
  	install --mode=644 -t $(PREFIX)/share/usb_modeswitch ./configPack.tar.gz
  	rm -f ./configPack.tar.gz

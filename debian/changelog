@@ -1,3 +1,11 @@
+usb-modeswitch-data (20251207-1deepin1) unstable; urgency=medium
+
+  * fix: add adaption to Realtek rtl8821cu
+  * 0001-Make-the-build-reproducible.patch: tar --clamp-mtime --
+    mtime=@$(SOURCE_DATE_EPOCH)
+
+ -- Tianyu Chen <sweetyfish@deepin.org>  Tue, 21 Jul 2026 11:48:32 +0800
+
 usb-modeswitch-data (20251207-1) unstable; urgency=medium
 
   * New upstream release.
