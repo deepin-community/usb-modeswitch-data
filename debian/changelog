@@ -1,8 +1,37 @@
-usb-modeswitch-data (20191128-4deepin1) unstable; urgency=medium
+usb-modeswitch-data (20251207-1) unstable; urgency=medium
 
-  * add-adaption-to-Realtek-rtl8821cu patch
+  * New upstream release.
+  * no longer use debrebase
+  * update debian/salsa-ci.yml
+  * debian/control: bump standard to 4.7.4 (no changes)
+  * debian/control: remove Priority: and RRR:
+  * debian/control: according to the Multiarch hinter, this package
+                    can be Multi-Arch: foreign
 
- -- LiChengGang <lichenggang@uniontech.com>  Thu, 28 Mar 2024 19:12:33 +0800
+ -- Thorsten Alteholz <debian@alteholz.de>  Sat, 25 Apr 2026 11:00:14 +0200
+
+usb-modeswitch-data (20191128-7) unstable; urgency=medium
+
+  * No source change upload to rebuild arch:all package for /usr-move
+  * debian/control: bump standard to 4.7.0 (no changes)
+
+ -- Thorsten Alteholz <debian@alteholz.de>  Fri, 24 May 2024 19:10:00 +0200
+
+usb-modeswitch-data (20191128-6) unstable; urgency=medium
+
+  * debian/rules: Let dh_installudev install udev rules.
+                  (Closes: #1058824)
+                  Thanks to Chris Hofstaedtler for the patch
+  * debian/control: bump standard to 4.6.2 (no changes)
+  * debian/watch: use version=4
+
+ -- Thorsten Alteholz <debian@alteholz.de>  Sat, 16 Dec 2023 22:51:02 +0100
+
+usb-modeswitch-data (20191128-5) unstable; urgency=medium
+
+  * adopt package (Closes: #993779)
+
+ -- Thorsten Alteholz <debian@alteholz.de>  Mon, 11 Apr 2022 20:51:02 +0200
 
 usb-modeswitch-data (20191128-4) unstable; urgency=medium
 
